@@ -225,4 +225,672 @@
       padding: 18px 22px 22px;
       cursor: pointer;
       color: var(--text-main);
-      box-shadow: 0 0 3
+      box-shadow: 0 0 35px rgba(245, 196, 81, 0.22);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .childhood-trigger:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 0 50px rgba(245, 196, 81, 0.4);
+    }
+
+    .childhood-photo-wrap {
+      width: 210px;
+      height: 250px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid var(--gold-soft);
+    }
+
+    .childhood-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .open-pill {
+      background: linear-gradient(135deg, #f5c451, #d97706);
+      color: #0b0e17;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 12px 28px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      box-shadow: 0 8px 24px rgba(245, 196, 81, 0.35);
+    }
+
+    .hero-title {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-top: 22px;
+      background: linear-gradient(to right, #ffffff, var(--gold-soft), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+
+    /* Cake Section & Anchored Candle Flames */
+    .cake-stage {
+      position: relative;
+      width: min(360px, 84vw);
+      margin: 10px auto 18px;
+    }
+
+    .cake-photo-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--border-gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .cake-photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .candles-row {
+      position: absolute;
+      top: 29.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .candle-unit {
+      position: relative;
+      width: 10px;
+      height: 36px;
+      background: repeating-linear-gradient(
+        45deg,
+        #fffbeb,
+        #fffbeb 4px,
+        #f59e0b 4px,
+        #f59e0b 8px
+      );
+      border-radius: 3px 3px 2px 2px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .candle-unit::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 6px;
+      background: #1e293b;
+    }
+
+    .flame {
+      position: absolute;
+      bottom: calc(100% + 4px);
+      left: 50%;
+      width: 14px;
+      height: 24px;
+      margin-left: -7px;
+      transform-origin: 50% 100%;
+      border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+      background: radial-gradient(
+        ellipse at 50% 80%,
+        #ffffff 0%,
+        #fef08a 38%,
+        #f97316 78%,
+        rgba(234, 88, 12, 0) 100%
+      );
+      box-shadow:
+        0 0 14px 4px rgba(251, 191, 36, 0.75),
+        0 0 28px 8px rgba(249, 115, 22, 0.45);
+      animation: candleWave 1.1s ease-in-out infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .candle-unit:nth-child(2) .flame { animation-delay: 0.25s; }
+    .candle-unit:nth-child(3) .flame { animation-delay: 0.5s; }
+
+    @keyframes candleWave {
+      0% { transform: skewX(-4deg) scaleY(0.96) scaleX(1.02); }
+      50% { transform: skewX(5deg) scaleY(1.05) scaleX(0.95); }
+      100% { transform: skewX(-3deg) scaleY(0.98) scaleX(1.01); }
+    }
+
+    .flame.blown-out {
+      opacity: 0;
+      transform: scale(0.1);
+      animation: none;
+    }
+
+    .smoke {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      margin-left: -4px;
+      border-radius: 50%;
+      background: rgba(226, 232, 240, 0.7);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.active {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-42px) translateX(10px) scale(2.4); }
+    }
+
+    .mic-meter-wrap {
+      width: min(280px, 80%);
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      margin: 12px auto;
+      overflow: hidden;
+    }
+
+    .mic-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #f5c451);
+      transition: width 0.08s linear;
+    }
+
+    .wish-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(245, 196, 81, 0.18), rgba(217, 119, 6, 0.16));
+      border: 1px solid var(--gold);
+      animation: fadeInScale 0.5s ease;
+    }
+
+    .wish-banner.show { display: block; }
+    .wish-banner h2 { font-size: 1.45rem; color: var(--gold-soft); margin-bottom: 4px; }
+
+    /* Quote Pages */
+    .quote-photo-card {
+      width: min(310px, 82vw);
+      height: min(360px, 52vh);
+      margin: 0 auto 22px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--border-gold);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+      animation: slowBobVertical 5.5s ease-in-out infinite alternate;
+    }
+
+    .quote-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .malayalam-quote {
+      font-family: 'Noto Sans Malayalam', sans-serif;
+      font-size: clamp(1.15rem, 2.8vw, 1.48rem);
+      font-weight: 700;
+      line-height: 1.75;
+      color: #f8fafc;
+      padding: 0 8px;
+    }
+
+    .quote-sub-en {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    /* Final Section: AJ's Poem + Piece of Cake */
+    .poem-box {
+      font-family: 'Noto Sans Malayalam', sans-serif;
+      font-size: clamp(1.08rem, 2.5vw, 1.32rem);
+      line-height: 1.95;
+      color: #f1f5f9;
+      white-space: pre-line;
+      margin: 16px auto 24px;
+      max-width: 580px;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(245, 196, 81, 0.24);
+    }
+
+    .cake-slice-treat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: 18px auto 12px;
+    }
+
+    .cake-slice-treat img {
+      width: 185px;
+      height: auto;
+      border-radius: 18px;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.85));
+      animation: slowBobVertical 4.5s ease-in-out infinite alternate;
+    }
+
+    .treat-caption {
+      font-size: 0.95rem;
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    .aj-signature {
+      margin-top: 26px;
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: #94a3b8;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-row {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f5c451, #d97706);
+      color: #0b0e17;
+      box-shadow: 0 8px 22px rgba(245, 196, 81, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio Files (Upload happy-birthday.mp3 & clapping.mp3 to root folder) -->
+  <audio id="birthdayAudio" src="happy-birthday.mp3" loop preload="auto"></audio>
+  <audio id="clapAudio" src="clapping.mp3" preload="auto"></audio>
+
+  <!-- Floating Birthday Emojis Layer -->
+  <div class="emoji-layer" id="emojiLayer"></div>
+
+  <!-- Polaroid-Style Moving Memories Background Layer (Home Page -> End of Quotes) -->
+  <div class="bg-memories-layer" id="bgMemoriesLayer">
+    <div class="polaroid-bg-frame p-1"><img src="polaroid-1.jpeg" alt="" /></div>
+    <div class="polaroid-bg-frame p-2"><img src="polaroid-2.jpeg" alt="" /></div>
+    <div class="polaroid-bg-frame p-3"><img src="polaroid-3.jpeg" alt="" /></div>
+    <div class="polaroid-bg-frame p-4"><img src="polaroid-4.jpeg" alt="" /></div>
+    <div class="polaroid-bg-frame p-5"><img src="polaroid-5.jpeg" alt="" /></div>
+    <div class="bg-active-quote-photo" id="bgQuotePhotoWrap" style="display: none;">
+      <img id="bgQuotePhotoImg" src="" alt="" />
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE 0: Front Page with Childhood Photo Button -->
+    <section class="page-section active" id="page-home">
+      <div class="glass-card">
+        <button class="childhood-trigger" id="openSurpriseBtn" type="button">
+          <div class="childhood-photo-wrap">
+            <img src="childhood.png" alt="Sree Childhood" />
+          </div>
+          <span class="open-pill">Open for the Surprise 🎉</span>
+        </button>
+
+        <h1 class="hero-title">Happy Birthday Sree 🥂</h1>
+        <p class="hero-sub">Tap the photo above to start the celebration</p>
+      </div>
+    </section>
+
+    <!-- PAGE 1: Realistic Cake & Microphone Candle Blow -->
+    <section class="page-section" id="page-cake">
+      <div class="glass-card">
+        <h2 style="font-size: 1.55rem; color: var(--gold-soft); margin-bottom: 6px;">Make a Wish &amp; Blow the Candles 🕯️</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Blow air toward your phone speaker/mic to blow out the flames</p>
+
+        <div class="cake-stage">
+          <div class="cake-photo-frame">
+            <img src="cake.jpeg" alt="Birthday Cake" />
+          </div>
+          <div class="candles-row" id="candlesRow">
+            <div class="candle-unit"><div class="flame"></div><div class="smoke"></div></div>
+            <div class="candle-unit"><div class="flame"></div><div class="smoke"></div></div>
+            <div class="candle-unit"><div class="flame"></div><div class="smoke"></div></div>
+          </div>
+        </div>
+
+        <div id="micPromptArea">
+          <div class="mic-meter-wrap">
+            <div class="mic-meter-fill" id="micMeterFill"></div>
+          </div>
+          <p id="micStatusText" style="font-size: 0.85rem; color: var(--text-muted);">Listening for your blow... 💨</p>
+          <div class="nav-row" style="margin-top: 12px;">
+            <button class="btn btn-secondary" id="manualBlowBtn" type="button">Tap to Blow Candles 💨</button>
+          </div>
+        </div>
+
+        <div class="wish-banner" id="wishBanner">
+          <h2>ജന്മദിനാശംസകൾ ചങ്കേ! Happy Birthday Machane! 🎊🥂</h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">May every dream you chase turn into reality this year!</p>
+          <div class="nav-row">
+            <button class="btn btn-primary" id="toQuotesBtn" type="button">Continue →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE PAGES -->
+    <section class="page-section" id="page-quotes">
+      <div class="glass-card">
+        <div class="quote-photo-card">
+          <img id="quotePhoto" src="" alt="Brother Memory" />
+        </div>
+        <p class="malayalam-quote" id="quoteMalayalam"></p>
+        <p class="quote-sub-en" id="quoteEnglish"></p>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" id="prevQuoteBtn" type="button">← Back</button>
+          <button class="btn btn-primary" id="nextQuoteBtn" type="button">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL SECTION: AJ's Written Poem + Piece of Cake -->
+    <section class="page-section" id="page-poem">
+      <div class="glass-card">
+        <h2 style="font-size: 1.5rem; color: var(--gold-soft);">For My Soul Brother 🥂</h2>
+
+        <div class="poem-box" id="ajPoemText">ചോരബന്ധത്തിനപ്പുറം ചേർത്തുപിടിച്ചൊരു സൗഹൃദം,
+വീഴാൻ തുടങ്ങുമ്പോൾ താങ്ങായി മാറുന്നൊരു കൈത്താങ്ങ്...
+വാക്കുകൾക്കതീതമായി മനസ്സിലാക്കുന്ന എന്റെ ചങ്കിന്,
+ഒരായിരം ജന്മദിനാശംസകൾ!</div>
+
+        <div class="cake-slice-treat">
+          <img src="cake-slice.png" alt="A Piece of Cake for You" />
+          <span class="treat-caption">A piece of cake for you, Machane 🍰</span>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" id="restartBtn" type="button">Replay Celebration ↺</button>
+        </div>
+
+        <div class="aj-signature">created by AJ ✍️</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const quoteSlides = [
+      {
+        photo: "photo-1.png",
+        ml: "തോറ്റുപോയെന്ന് ലോകം വിധിയെഴുതുന്നിടത്ത് നിന്നും ചിരിച്ചുകൊണ്ട് തിരിച്ചുനടക്കാൻ പഠിപ്പിക്കുന്നവനാണ് യഥാർത്ഥ സഹോദരൻ.",
+        en: "A true brother is the one who teaches you to walk back smiling from where the world thought you lost."
+      },
+      {
+        photo: "photo-2.png",
+        ml: "ജീവിതത്തിലെ ഏറ്റവും വലിയ കൊടുങ്കാറ്റിലും നീ ഒറ്റയ്ക്കല്ലെന്ന് ഓർമ്മിപ്പിക്കാൻ ഒരാളുണ്ടെങ്കിൽ, ഏത് പ്രതിസന്ധിയും നിസ്സാരമാണ്.",
+        en: "When someone reminds you that you're never alone in the fiercest storm, every crisis becomes small."
+      },
+      {
+        photo: "photo-3.png",
+        ml: "ഒരുമിച്ച് നിന്ന ചിത്രങ്ങളില്ലെങ്കിലും, ജീവിതത്തിലെ ഓരോ നിർണ്ണായക നിമിഷത്തിലും നിന്റെ സാന്നിധ്യം എപ്പോഴും കൂടെയുണ്ട്.",
+        en: "Even without photos taken together yet, your presence stands beside every defining moment."
+      },
+      {
+        photo: "photo-4.png",
+        ml: "പതറിപ്പോകുന്ന നിമിഷങ്ങളിൽ 'ഞാനുണ്ട് കൂടെ' എന്ന ഒറ്റ വാക്ക് മതി ഒരു മനുഷ്യനെ വീണ്ടും ജീവിക്കാൻ പ്രേരിപ്പിക്കാൻ.",
+        en: "In moments of doubt, the simple words 'I'm right here with you' are enough to spark life again."
+      },
+      {
+        photo: "photo-5.png",
+        ml: "വിജയങ്ങളിൽ കൈയടിക്കാൻ ആയിരം പേരുണ്ടാകും; എന്നാൽ വീഴ്ചകളിൽ കൈപിടിച്ച് ഉയർത്താൻ നിന്നെപ്പോലൊരാൾ മതി.",
+        en: "Thousands will clap at your victories, but it takes someone like you to lift a brother when he falls."
+      },
+      {
+        photo: "photo-6.png",
+        ml: "കാലം എത്ര മാറിയാലും, ദൂരങ്ങൾ എത്ര കൂടിയാലും, ഒരേ മനസ്സോടെ ചേർന്നുനിൽക്കുന്ന ഈ ബന്ധത്തിന് എന്നും തിളക്കമുണ്ടാകും.",
+        en: "No matter how time changes or distance grows, a bond built on one spirit shines forever."
+      },
+      {
+        photo: "photo-7.png",
+        ml: "സ്വപ്നങ്ങൾക്ക് പിറകെ ഓടുമ്പോൾ തളരാതെ മുന്നോട്ട് പോകുക; നിന്റെ ഓരോ നേട്ടവും എന്റേതു കൂടിയാണ്.",
+        en: "Keep pushing toward your dreams without tiring—every victory of yours is mine too."
+      },
+      {
+        photo: "photo-8.png",
+        ml: "സന്തോഷം പങ്കുവെക്കുമ്പോൾ ഇരട്ടിയാകുന്നു, സങ്കടം പങ്കുവെക്കുമ്പോൾ പകുതിയാകുന്നു—അതാണ് നമ്മുടെ സൗഹൃദം.",
+        en: "Joy doubles when shared and sorrow halves—that is the strength of our brotherhood."
+      },
+      {
+        photo: "photo-9.png",
+        ml: "പുതിയ വയസ്സിലേക്ക് കടക്കുമ്പോൾ, നിന്റെ എല്ലാ പോരാട്ടങ്ങൾക്കും അർഹിച്ച വിജയം ലഭിക്കട്ടെ എന്ന് ഹൃദയം നിറഞ്ഞ് ആശംസിക്കുന്നു.",
+        en: "As you step into a new year of life, may every battle you fight bring the victory you deserve."
+      }
+    ];
+
+    const emojis = ["✨", "🎉", "🥂", "🎂", "🕯️", "🎈", "🎊", "⭐", "🎁"];
+    const emojiLayer = document.getElementById("emojiLayer");
+    for (let i = 0; i < 22; i++) {
+      const span = document.createElement("span");
+      span.className = "floating-emoji";
+      span.textContent = emojis[i % emojis.length];
+      span.style.left = Math.random() * 96 + "vw";
+      span.style.fontSize = (18 + Math.random() * 14) + "px";
+      span.style.animationDuration = (12 + Math.random() * 12) + "s";
+      span.style.animationDelay = (-Math.random() * 15) + "s";
+      emojiLayer.appendChild(span);
+    }
+
+    const birthdayAudio = document.getElementById("birthdayAudio");
+    const clapAudio = document.getElementById("clapAudio");
+    const bgMemoriesLayer = document.getElementById("bgMemoriesLayer");
+    const bgQuotePhotoWrap = document.getElementById("bgQuotePhotoWrap");
+    const bgQuotePhotoImg = document.getElementById("bgQuotePhotoImg");
+
+    let currentQuoteIndex = 0;
+    let candlesBlown = false;
+    let micStream = null;
+    let audioCtx = null;
+    let blowAnimFrame = null;
+
+    function firePoppers() {
+      confetti({
+        particleCount: 75,
+        angle: 60,
+        spread: 60,
+        origin: { x: 0.05, y: 0.72 },
+        colors: ["#f5c451", "#fde68a", "#38bdf8", "#f43f5e", "#ffffff"]
+      });
+      confetti({
+        particleCount: 75,
+        angle: 120,
+        spread: 60,
+        origin: { x: 0.95, y: 0.72 },
+        colors: ["#f5c451", "#fde68a", "#38bdf8", "#f43f5e", "#ffffff"]
+      });
+    }
+
+    function showSection(sectionId) {
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(sectionId).classList.add("active");
+
+      if (sectionId === "page-poem") {
+        bgMemoriesLayer.classList.add("hidden-bg");
+      } else {
+        bgMemoriesLayer.classList.remove("hidden-bg");
+      }
+
+      if (sectionId !== "page-quotes") {
+        bgQuotePhotoWrap.style.display = "none";
+      }
+    }
+
+    document.getElementById("openSurpriseBtn").addEventListener("click", () => {
+      firePoppers();
+      birthdayAudio.currentTime = 0;
+      birthdayAudio.play().catch(() => {});
+      showSection("page-cake");
+      startMicrophoneBlowDetection();
+    });
+
+    async function startMicrophoneBlowDetection() {
+      if (candlesBlown) return;
+      const micMeterFill = document.getElementById("micMeterFill");
+      const micStatusText = document.getElementById("micStatusText");
+
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioCtx.createMediaStreamSource(micStream);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+
+        const dataArray = new Uint8Array(analyser.frequencyBinCount);
+        let blowFrames = 0;
+
+        function detectBlow() {
+          if (candlesBlown) return;
+          analyser.getByteFrequencyData(dataArray);
+
+          let lowFreqSum = 0;
+          for (let i = 0; i < 16; i++) {
+            lowFreqSum += dataArray[i];
+          }
+          const avgLow = lowFreqSum / 16;
+          const percent = Math.min(100, Math.round((avgLow / 170) * 100));
+          micMeterFill.style.width = percent + "%";
+
+          if (avgLow > 125) {
+            blowFrames++;
+            if (blowFrames >= 6) {
+              blowOutCandles();
+              return;
+            }
+          } else {
+            blowFrames = Math.max(0, blowFrames - 1);
+          }
+
+          blowAnimFrame = requestAnimationFrame(detectBlow);
+        }
+
+        detectBlow();
+      } catch (err) {
+        micStatusText.textContent = "Microphone access unavailable — tap the button below to blow the candles!";
+      }
+    }
+
+    function stopMicrophone() {
+      if (blowAnimFrame) cancelAnimationFrame(blowAnimFrame);
+      if (micStream) {
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+      }
+      if (audioCtx) {
+        audioCtx.close().catch(() => {});
+        audioCtx = null;
+      }
+    }
+
+    function blowOutCandles() {
+      if (candlesBlown) return;
+      candlesBlown = true;
+      stopMicrophone();
+
+      document.querySelectorAll(".flame").forEach(f => f.classList.add("blown-out"));
+      document.querySelectorAll(".smoke").forEach(s => s.classList.add("active"));
+
+      birthdayAudio.pause();
+      birthdayAudio.currentTime = 0;
+      clapAudio.currentTime = 0;
+      clapAudio.play().catch(() => {});
+
+      firePoppers();
+      document.getElementById("micPromptArea").style.display = "none";
+      document.getElementById("wishBanner").classList.add("show");
+    }
+
+    document.getElementById("manualBlowBtn").addEventListener("click", blowOutCandles);
+
+    function renderQuotePage(index) {
+      const slide = quoteSlides[index];
+      document.getElementById("quotePhoto").src = slide.photo;
+      document.getElementById("quoteMalayalam").textContent = slide.ml;
+      document.getElementById("quoteEnglish").textContent = slide.en;
+
+      bgQuotePhotoImg.src = slide.photo;
+      bgQuotePhotoWrap.style.display = "block";
+
+      firePoppers();
+    }
+
+    document.getElementById("toQuotesBtn").addEventListener("click", () => {
+      currentQuoteIndex = 0;
+      showSection("page-quotes");
+      renderQuotePage(currentQuoteIndex);
+    });
+
+    document.getElementById("nextQuoteBtn").addEventListener("click", () => {
+      if (currentQuoteIndex < quoteSlides.length - 1) {
+        currentQuoteIndex++;
+        renderQuotePage(currentQuoteIndex);
+      } else {
+        showSection("page-poem");
+        firePoppers();
+      }
+    });
+
+    document.getElementById("prevQuoteBtn").addEventListener("click", () => {
+      if (currentQuoteIndex > 0) {
+        currentQuoteIndex--;
+        renderQuotePage(currentQuoteIndex);
+      } else {
+        showSection("page-cake");
+      }
+    });
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      candlesBlown = false;
+      document.querySelectorAll(".flame").forEach(f => f.classList.remove("blown-out"));
+      document.querySelectorAll(".smoke").forEach(s => s.classList.remove("active"));
+      document.getElementById("micPromptArea").style.display = "block";
+      document.getElementById("wishBanner").classList.remove("show");
+      document.getElementById("micMeterFill").style.width = "0%";
+      clapAudio.pause();
+      clapAudio.currentTime = 0;
+      showSection("page-home");
+    });
+  </script>
+</body>
+</html>
